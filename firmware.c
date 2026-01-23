@@ -1,4 +1,5 @@
 #include "firmware.h"
+#include "flash.h"
 
 // CRC32 computation helper function
 uint32_t compute_crc32(const uint8_t *data, uint32_t length) {
@@ -24,5 +25,16 @@ int validate_firmware(firmware_declaration *fw) {
   if (fw->uniqueNumber != UniqueNumber) {
     return -1;
   }
-  return 0; // Valid firmware
+
+  // Check if the size matches the expected value
+  if (fw->size != SLOT_SIZE) {
+    return -1;
+  }
+
+  // CRC match after reading firmware from flash
+  if (fw->crc != compute_crc32((uint8_t *)fw, sizeof(firmware_declaration))) {
+    return -1;
+  }
+
+  return 0;
 }
