@@ -34,18 +34,23 @@ int flash_open(void) {
   return 0;
 }
 
-void flash_close(FILE *f) {
-  if (f != NULL) {
-    fclose(f);
+void flash_close(void) {
+  if (flash_file != NULL) {
+    fclose(flash_file);
+    flash_file = NULL;
   }
 }
 
-int flash_read(FILE *f, uint32_t address, uint8_t *buffer, uint32_t size) {
-  fseek(f, address, SEEK_SET);
-  return fread(buffer, 1, size, f) == size;
+int flash_read(uint32_t address, uint8_t *buffer, uint32_t size) {
+  if (flash_file == NULL)
+    return -1;
+  fseek(flash_file, address, SEEK_SET);
+  return fread(buffer, 1, size, flash_file) == size ? 0 : -1;
 }
 
-int flash_write(FILE *f, uint32_t address, const uint8_t *data, uint32_t size) {
-  fseek(f, address, SEEK_SET);
-  return fwrite(data, 1, size, f) == size;
+int flash_write(uint32_t address, const uint8_t *data, uint32_t size) {
+  if (flash_file == NULL)
+    return -1;
+  fseek(flash_file, address, SEEK_SET);
+  return fwrite(data, 1, size, flash_file) == size ? 0 : -1;
 }

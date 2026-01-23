@@ -18,8 +18,8 @@
 
 // Flash file operations
 int flash_open(void);
-void flash_close(FILE *f);
-int flash_read(FILE *f, uint32_t address, uint8_t *buffer, uint32_t size);
-int flash_write(FILE *f, uint32_t address, const uint8_t *data, uint32_t size);
+void flash_close(void);
+int flash_read(uint32_t address, uint8_t *buffer, uint32_t size);
+int flash_write(uint32_t address, const uint8_t *data, uint32_t size);
 
 #endif
